@@ -4,48 +4,59 @@
 
 @layer base {
   :root {
+    /* Carballo B — editorial stone craft skin */
     --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --foreground: 157 17% 10%;       /* #141F1B */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 157 17% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 157 17% 10%;
+    --primary: 35 44% 45%;           /* gold #A9843C */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 30% 91%;         /* cream #F4F1EC */
+    --secondary-foreground: 157 17% 10%;
+    --muted: 33 22% 89%;             /* sand #E7E1D8 */
+    --muted-foreground: 157 8% 40%;
+    --accent: 157 30% 8%;            /* forest green #0E1A14 */
+    --accent-foreground: 38 59% 82%; /* light gold on dark */
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 0.5rem;
+    --border: 33 25% 87%;            /* #E3DDD2 */
+    --input: 33 25% 87%;
+    --ring: 35 44% 45%;
+    --radius: 0rem;                  /* SHARP corners — radius 0 */
+
+    /* Brand custom tokens */
+    --gold: 35 44% 45%;
+    --gold-hover: 34 44% 36%;
+    --gold-light: 38 45% 59%;
+    --forest: 157 30% 8%;
+    --cream: 38 59% 92%;
+    --cream-text: 33 30% 87%;
+    --stone: 33 22% 89%;
+    --stone-border: 33 25% 87%;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
+    --background: 157 30% 8%;
+    --foreground: 38 59% 92%;
+    --card: 157 25% 12%;
+    --card-foreground: 38 59% 92%;
+    --popover: 157 25% 12%;
+    --popover-foreground: 38 59% 92%;
+    --primary: 38 45% 59%;
+    --primary-foreground: 157 30% 8%;
+    --secondary: 157 20% 16%;
+    --secondary-foreground: 38 59% 92%;
+    --muted: 157 20% 16%;
+    --muted-foreground: 33 22% 60%;
+    --accent: 157 25% 18%;
+    --accent-foreground: 38 45% 59%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+    --border: 157 20% 20%;
+    --input: 157 20% 20%;
+    --ring: 38 45% 59%;
   }
 }
 
@@ -55,5 +66,101 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-sans {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  /* Gold divider / greca accent */
+  .greca-rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: hsl(var(--primary));
+    margin-bottom: 1rem;
+  }
+  /* Overline label */
+  .overline-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--primary));
+  }
+  /* Sharp focus ring */
+  .focus-gold:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  /* Image overlay gradient helpers */
+  .overlay-dark {
+    background: linear-gradient(to right, rgba(14,26,20,0.82) 0%, rgba(14,26,20,0.35) 60%, transparent 100%);
+  }
+  .overlay-dark-bottom {
+    background: linear-gradient(to top, rgba(14,26,20,0.85) 0%, rgba(14,26,20,0.4) 50%, transparent 100%);
+  }
+  /* Animated gold underline */
+  .gold-link {
+    position: relative;
+    text-decoration: none;
+  }
+  .gold-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: hsl(var(--primary));
+    transition: width 0.25s ease;
+  }
+  .gold-link:hover::after {
+    width: 100%;
+  }
+  /* +50 años seal ring */
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+  /* Slide in from bottom */
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up {
+    animation: slide-up 0.6s ease forwards;
+  }
+  .animate-slide-up-delay-1 { animation: slide-up 0.6s 0.15s ease both; }
+  .animate-slide-up-delay-2 { animation: slide-up 0.6s 0.3s ease both; }
+  .animate-slide-up-delay-3 { animation: slide-up 0.6s 0.45s ease both; }
+  .animate-slide-up-delay-4 { animation: slide-up 0.6s 0.6s ease both; }
+  /* Fade in */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-fade-in { animation: fade-in 0.8s ease both; }
+  /* Lightbox scrollbar hide */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }

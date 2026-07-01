@@ -41,11 +41,36 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* Carballo brand tokens */
+        gold: {
+          DEFAULT: "hsl(35, 44%, 45%)",
+          hover: "hsl(34, 44%, 36%)",
+          light: "hsl(38, 45%, 59%)",
+        },
+        forest: {
+          DEFAULT: "hsl(157, 30%, 8%)",
+          mid: "hsl(157, 25%, 12%)",
+          light: "hsl(157, 20%, 18%)",
+        },
+        cream: {
+          DEFAULT: "hsl(38, 59%, 92%)",
+          text: "hsl(33, 30%, 87%)",
+        },
+        stone: {
+          DEFAULT: "hsl(33, 22%, 89%)",
+          border: "hsl(33, 25%, 87%)",
+          sand: "hsl(35, 20%, 87%)",
+        },
+      },
+      fontFamily: {
+        display: ['Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "0",
+        md: "0",
+        sm: "0",
+        DEFAULT: "0",
       },
       keyframes: {
         "accordion-down": {
@@ -60,6 +85,16 @@ module.exports = {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            fontFamily: 'Inter, system-ui, sans-serif',
+            h1: { fontFamily: 'Cormorant Garamond, Georgia, serif' },
+            h2: { fontFamily: 'Cormorant Garamond, Georgia, serif' },
+            h3: { fontFamily: 'Cormorant Garamond, Georgia, serif' },
+          },
+        },
       },
     },
   },

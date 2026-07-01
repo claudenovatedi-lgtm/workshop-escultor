@@ -1,0 +1,32 @@
+[
+  {
+    "content": "[setup-1] Install react-router-dom, framer-motion; update package.json name/index.html title",
+    "id": "1",
+    "status": "completed"
+  },
+  {
+    "content": "[setup-2] Set up design system: index.css tokens + tailwind config (Carballo B skin, Cormorant Garamond)",
+    "id": "2",
+    "status": "completed"
+  },
+  {
+    "content": "[data-1] Create all mock data files: works, categories, commissions, press, blog, users",
+    "id": "3",
+    "status": "completed"
+  },
+  {
+    "content": "[public-1] Build App.tsx router + shared Header, Footer, Logo components",
+    "id": "4",
+    "status": "completed"
+  },
+  {
+    "content": "[public-2] Build Home page (6 blocks, 1 protagonist) + Obras + Category + WorkDetail + Encargo wizard",
+    "id": "5",
+    "status": "completed"
+  },
+  {
+    "content": "[public-3] Build remaining public pages: Sobre, Servicios, Exposición, Prensa, Contacto, Blog + Admin + Cuenta",
+    "id": "6",
+    "status": "completed"
+  }
+]
